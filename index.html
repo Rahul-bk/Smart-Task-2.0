@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Task 2.0 | Advanced Productivity</title>
+    <meta
+      name="description"
+      content="Professional To-Do application with analytics, weekly views, and PDF export."
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fas fa-check-double"></i>
+          <span>SmartTask 2.0</span>
+        </div>
+        <nav>
+          <ul>
+            <li class="active" data-view="dashboard">
+              <i class="fas fa-chart-line"></i>
+              <span>Dashboard</span>
+            </li>
+            <li data-view="tasks">
+              <i class="fas fa-list-check"></i>
+              <span>Tasks</span>
+            </li>
+            <li data-view="weekly">
+              <i class="fas fa-calendar-week"></i>
+              <span>Weekly View</span>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="export-pdf" class="btn-export">
+            <i class="fas fa-file-pdf"></i>
+            Export Tasks
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search tasks..." />
+          </div>
+          <div class="user-profile">
+            <div class="productivity-badge">
+              <span id="score-text">Score: 85</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- View: Dashboard -->
+        <section id="dashboard-view" class="view active">
+          <div class="view-header">
+            <div>
+              <h1>Dashboard</h1>
+              <p>Productivity overview at a glance.</p>
+            </div>
+          </div>
+
+          <div class="stats-panel">
+            <div class="panel-item">
+              <div class="panel-label">Score</div>
+              <div class="score-container smaller">
+                <canvas id="scoreChart"></canvas>
+                <div class="score-overlay smaller">
+                  <span id="main-score">0</span>
+                  <small>%</small>
+                </div>
+              </div>
+            </div>
+            <div class="panel-divider"></div>
+            <div class="panel-item grow">
+              <div class="panel-label">By Category</div>
+              <div class="chart-box-mini">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+            <div class="panel-divider"></div>
+            <div class="panel-item grow">
+              <div class="panel-label">Completion</div>
+              <div class="chart-box-mini">
+                <canvas id="completionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Tasks -->
+        <section id="tasks-view" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Tasks</h1>
+              <p>Manage your daily objectives.</p>
+            </div>
+            <button class="btn-primary" id="add-task-btn">
+              <i class="fas fa-plus"></i> New Task
+            </button>
+          </div>
+
+          <div class="filters-bar">
+            <div class="filter-group">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="work">Work</button>
+              <button class="filter-btn" data-filter="study">Study</button>
+              <button class="filter-btn" data-filter="personal">
+                Personal
+              </button>
+            </div>
+          </div>
+
+          <div id="tasks-container" class="tasks-list">
+            <!-- Tasks will be injected here -->
+          </div>
+        </section>
+
+        <!-- View: Weekly -->
+        <section id="weekly-view" class="view">
+          <div class="view-header">
+            <h1>Weekly View</h1>
+            <p>Track your schedule across the week.</p>
+          </div>
+          <div id="weekly-grid" class="weekly-grid">
+            <!-- Days of the week injected here -->
+          </div>
+        </section>
+      </main>
+
+      <!-- Task Modal -->
+      <div id="task-modal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modal-title">Add New Task</h2>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+          </div>
+          <form id="task-form">
+            <div class="form-group">
+              <label for="task-title">Task Title</label>
+              <input
+                type="text"
+                id="task-title"
+                required
+                placeholder="What needs to be done?"
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="task-category">Category</label>
+                <select id="task-category">
+                  <option value="Work">Work</option>
+                  <option value="Study">Study</option>
+                  <option value="Personal">Personal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="task-priority">Priority</label>
+                <select id="task-priority">
+                  <option value="Low">Low</option>
+                  <option value="Mid">Mid</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="task-deadline">Deadline</label>
+              <input type="date" id="task-deadline" required />
+            </div>
+            <button type="submit" class="btn-submit">Save Task</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -49,6 +49,10 @@
               <i class="fas fa-calendar-week"></i>
               <span>Weekly View</span>
             </li>
+            <li class="btn-quick-add" id="quick-add-sidebar">
+              <i class="fas fa-plus-circle"></i>
+              <span>Quick Add</span>
+            </li>
           </ul>
         </nav>
         <div class="sidebar-footer">
@@ -82,30 +86,33 @@
             </div>
           </div>
 
-          <div class="stats-panel">
-            <div class="panel-item">
-              <div class="panel-label">Score</div>
-              <div class="score-container smaller">
+          <div class="stats-grid">
+            <div class="stat-card score-card">
+              <div class="card-label">Productivity Score</div>
+              <div class="chart-container">
                 <canvas id="scoreChart"></canvas>
-                <div class="score-overlay smaller">
+                <div class="score-overlay">
                   <span id="main-score">0</span>
                   <small>%</small>
                 </div>
               </div>
+              <div class="card-info">Overall efficiency based on completed tasks.</div>
             </div>
-            <div class="panel-divider"></div>
-            <div class="panel-item grow">
-              <div class="panel-label">By Category</div>
-              <div class="chart-box-mini">
+
+            <div class="stat-card category-card">
+              <div class="card-label">Tasks by Category</div>
+              <div class="chart-box">
                 <canvas id="categoryChart"></canvas>
               </div>
+              <div class="card-info">Distribution across Work, Study, and Personal.</div>
             </div>
-            <div class="panel-divider"></div>
-            <div class="panel-item grow">
-              <div class="panel-label">Completion</div>
-              <div class="chart-box-mini">
+
+            <div class="stat-card completion-card">
+              <div class="card-label">Completion Trend</div>
+              <div class="chart-box">
                 <canvas id="completionChart"></canvas>
               </div>
+              <div class="card-info">Daily task completion over the last 7 days.</div>
             </div>
           </div>
         </section>

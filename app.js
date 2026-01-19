@@ -47,12 +47,19 @@ function initModals() {
     const taskForm = document.getElementById('task-form');
 
     if (addTaskBtn) {
-        addTaskBtn.addEventListener('click', () => {
+        const openModal = () => {
             modal.classList.add('active');
             document.getElementById('modal-title').innerText = 'Add New Task';
             taskForm.reset();
             taskForm.dataset.editing = '';
-        });
+        };
+
+        addTaskBtn.addEventListener('click', openModal);
+
+        const quickAddSidebar = document.getElementById('quick-add-sidebar');
+        if (quickAddSidebar) {
+            quickAddSidebar.addEventListener('click', openModal);
+        }
     }
 
     if (closeModal) {
@@ -188,10 +195,11 @@ function formatDate(dateStr) {
 
 // Dashboard & Charts
 function initCharts() {
-    const purple = '#8b5cf6';
-    const cyan = '#06b6d4';
-    const pink = '#f472b6';
-    const muted = '#71717a';
+    const orange = '#f97316';
+    const gold = '#fbbf24';
+    const rose = '#ef4444';
+    const textMain = '#fef2f2'; // Brighter text for labels
+    const muted = '#d1d1d6'; // Lighter muted text 
 
     const scoreCanvas = document.getElementById('scoreChart');
     if (scoreCanvas) {
@@ -201,15 +209,25 @@ function initCharts() {
             data: {
                 datasets: [{
                     data: [0, 100],
-                    backgroundColor: [purple, 'rgba(255,255,255,0.03)'],
+                    backgroundColor: [orange, 'rgba(255,255,255,0.03)'],
                     borderWidth: 0,
                     hoverOffset: 15,
-                    cutout: '80%',
+                    cutout: '75%',
                     borderRadius: 30
                 }]
             },
             options: {
-                plugins: { tooltip: { enabled: false }, legend: { display: false } },
+                plugins: { 
+                    tooltip: { 
+                        enabled: true,
+                        backgroundColor: 'rgba(15, 15, 18, 0.9)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: orange,
+                        borderWidth: 1
+                    }, 
+                    legend: { display: false } 
+                },
                 responsive: true,
                 maintainAspectRatio: false,
                 animation: { duration: 2000, easing: 'easeOutQuart' }
@@ -227,20 +245,29 @@ function initCharts() {
                 datasets: [{
                     label: 'Tasks',
                     data: [0, 0, 0],
-                    backgroundColor: [purple, cyan, pink],
+                    backgroundColor: [orange, gold, rose],
                     borderRadius: 12
                 }]
             },
             options: {
-                indexAxis: 'y',
-                plugins: { legend: { display: false } },
+                indexAxis: 'x', // Changed to vertical for better card fit
+                plugins: { 
+                    legend: { display: false },
+                    tooltip: { enabled: true }
+                },
                 scales: {
-                    x: { display: false, grid: { display: false } },
-                    y: { grid: { display: false }, ticks: { color: muted, font: { size: 10, weight: '600' } } }
+                    x: { 
+                        grid: { display: false },
+                        ticks: { color: muted, font: { size: 10 } }
+                    },
+                    y: { 
+                        display: true, 
+                        grid: { color: 'rgba(255,255,255,0.03)' }, 
+                        ticks: { color: muted, font: { size: 10 } } 
+                    }
                 },
                 responsive: true,
-                maintainAspectRatio: false,
-                layout: { padding: { left: -10 } }
+                maintainAspectRatio: false
             }
         });
     }
@@ -255,21 +282,32 @@ function initCharts() {
                 datasets: [{
                     label: 'Completion',
                     data: [0, 0, 0, 0, 0, 0, 0],
-                    borderColor: cyan,
+                    borderColor: gold,
                     borderWidth: 4,
-                    pointBackgroundColor: cyan,
+                    pointBackgroundColor: gold,
                     pointRadius: 6,
                     pointHoverRadius: 8,
-                    backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                    backgroundColor: 'rgba(251, 191, 36, 0.1)',
                     fill: true,
                     tension: 0.5
                 }]
             },
             options: {
-                plugins: { legend: { display: false } },
+                plugins: { 
+                    legend: { display: false },
+                    tooltip: { enabled: true }
+                },
                 scales: {
-                    x: { display: false, grid: { display: false }, ticks: { color: muted, font: { size: 9 } } },
-                    y: { display: false, grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: muted } }
+                    x: { 
+                        display: true, 
+                        grid: { display: false }, 
+                        ticks: { color: muted, font: { size: 10 } } 
+                    },
+                    y: { 
+                        display: true, 
+                        grid: { color: 'rgba(255,255,255,0.03)' }, 
+                        ticks: { color: muted, font: { size: 10 } } 
+                    }
                 },
                 responsive: true,
                 maintainAspectRatio: false
@@ -354,7 +392,7 @@ async function exportToPDF() {
 
     // Professional Purple/Cyan Header
     doc.setFontSize(22);
-    doc.setTextColor(139, 92, 246); // Amethyst Purple
+    doc.setTextColor(249, 115, 22); // Solar Orange
     doc.text('Smart Task 2.0 - Performance Report', 20, 20);
     
     doc.setFontSize(12);
@@ -389,7 +427,7 @@ async function exportToPDF() {
         startY: 90,
         head: [['#', 'Task Name', 'Category', 'Priority', 'Deadline', 'Status']],
         body: tableData,
-        headStyles: { fillColor: [139, 92, 246] }, // Amethyst Purple
+        headStyles: { fillColor: [249, 115, 22] }, // Solar Orange
         alternateRowStyles: { fillColor: [245, 245, 250] },
         theme: 'striped'
     });
